@@ -1,70 +1,131 @@
-# Getting Started with Create React App
+Synchronized Text Highlighting with Text-to-Speech (TTS):
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Project Overview:
 
-## Available Scripts
+This project is a React-based frontend application that synchronizes Text-to-Speech (TTS) audio playback with real-time text highlighting.
+As the text is spoken aloud, the corresponding word is highlighted in the user interface.
 
-In the project directory, you can run:
+The application is designed to improve content comprehension for users with low literacy or visual impairments and is well-suited for rural knowledge dissemination platforms such as Vikaspedia.
 
-### `npm start`
+Features:
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Browser-native Text-to-Speech using Web Speech API
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Synchronized word-level text highlighting
 
-### `npm test`
+Play, Pause, Resume, and Stop controls
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Adjustable speech rate
 
-### `npm run build`
+Multiple Indian language support
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Clean and responsive UI built using Material UI (MUI)
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Supported Languages:
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Subject to browser voice availability
 
-### `npm run eject`
+English (en-IN)
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Hindi (hi-IN)
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+Tamil (ta-IN)
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+Telugu (te-IN)
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+Gujarati (gu-IN)
 
-## Learn More
+Marathi (mr-IN)
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+If a selected language voice is not available in the browser, the application gracefully falls back to an available voice to ensure uninterrupted Text-to-Speech playback.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+Text Highlighting Behavior:
 
-### Code Splitting
+English (en-IN) and Hindi (hi-IN) use the native onboundary event provided by the Web Speech API for accurate word-level highlighting.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+Tamil (ta-IN) uses a timing-based word highlighting approach, which works reliably without boundary event support.
 
-### Analyzing the Bundle Size
+Other Indian languages use timing-based highlighting when boundary events are not available.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+Technology Stack:
 
-### Making a Progressive Web App
+React (Hooks-based)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+Material UI (MUI)
 
-### Advanced Configuration
+Web Speech API
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+Setup and Installation:
 
-### Deployment
+1. Install Node.js
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+Download and install the LTS version:
+https://nodejs.org
 
-### `npm run build` fails to minify
+Verify installation:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+node -v
+npm -v
+
+2. Install VS Code
+
+Open the project folder in VS Code.
+
+Recommended extensions:
+
+ES7+ React/Redux Snippets
+
+Prettier
+
+Material UI Snippets
+
+3. Clone the Repository
+git clone <https://github.com/Kkirythika/TTShighlight.git>
+cd tts-vikass
+
+4. Install Dependencies
+npm install
+
+5. Run the Application
+npm start
+
+
+The application opens at:
+http://localhost:3000
+
+Test TTS playback and synchronized text highlighting.
+
+Browser Compatibility
+
+Tested on:
+
+Google Chrome 
+
+Microsoft Edge 
+
+Opera 
+
+Mozilla Firefox  (limited Web Speech API support)
+
+Safari (macOS / iOS only)
+
+Note: Safari is not supported on Windows.
+
+Known Limitations:
+
+Availability of the onboundary event depends on the browser and OS-specific Text-to-Speech engine.
+
+English (en-IN) and Hindi (hi-IN) synchronized word-level highlighting works reliably in supported browsers.
+
+Tamil (ta-IN) text highlighting works correctly using a timing-based approach.
+
+Support for Telugu, Gujarati, and Marathi depends on browser voice availability.
+
+Some Indian language voices do not emit boundary events, which limits precise word-level highlighting.
+
+For languages without boundary event support, timing-based highlighting is approximate.
+
+Voice quality, speech rate behavior, and highlighting accuracy may vary across browsers and operating systems.
+
+Mozilla Firefox has limited Web Speech API support, which may affect TTS behavior.
+
